@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i-Teunk Service — Konter Perbaikan HP</title>
+    <meta name="description" content="Konter Perbaikan HP i-Teunk Service di Pondok Cabe Ilir, Tangerang Selatan. Spesialis perbaikan layar, baterai, hardware, dan penggantian suku cadang bergaransi.">
+    <meta property="og:title" content="i-Teunk Service — Konter Perbaikan HP">
+    <meta property="og:description" content="Layanan terbaik untuk semua jenis HP Anda! Cepat, transparan, dan bergaransi di Pondok Cabe Ilir, Tangerang Selatan.">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090b10',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090b10;
+            color: #f3f4f6;
+            background-image: radial-gradient(rgba(250, 204, 21, 0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .glass-card {
+            background: linear-gradient(155deg, rgba(28, 32, 42, 0.92), rgba(14, 16, 21, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 18px 45px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(250, 204, 21, 0.45);
+            transform: translateY(-6px);
+            box-shadow: 0 28px 60px -16px rgba(234, 179, 8, 0.18), 0 0 0 1px rgba(250, 204, 21, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        }
+        .sub-card {
+            background: linear-gradient(145deg, rgba(19, 22, 30, 0.85), rgba(11, 13, 18, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sub-card:hover {
+            border-color: rgba(250, 204, 21, 0.32);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px -12px rgba(234, 179, 8, 0.12);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.12s; }
+        .reveal-delay-2 { transition-delay: 0.24s; }
+        .reveal-delay-3 { transition-delay: 0.36s; }
+
+        /* Ambient Glow Animations */
+        @keyframes ambientFloat1 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.85; }
+            50% { transform: translate(-30px, 25px) scale(1.08); opacity: 1; }
+        }
+        @keyframes ambientFloat2 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+            50% { transform: translate(30px, -25px) scale(1.06); opacity: 1; }
+        }
+        .animate-ambient-1 { animation: ambientFloat1 12s ease-in-out infinite; }
+        .animate-ambient-2 { animation: ambientFloat2 15s ease-in-out infinite; }
+
+        /* Countdown Glow & Tick */
+        @keyframes countdownGlow {
+            0%, 100% { box-shadow: 0 18px 45px -18px rgba(0, 0, 0, 0.75), 0 0 20px -10px rgba(250, 204, 21, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.08); }
+            50% { box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.8), 0 0 32px -8px rgba(250, 204, 21, 0.32), inset 0 1px 0 0 rgba(255, 255, 255, 0.12); }
+        }
+        .animate-countdown-glow { animation: countdownGlow 3.2s ease-in-out infinite; }
+
+        @keyframes tickPop {
+            0% { transform: scale(1.12); opacity: 0.85; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .tick-animate { animation: tickPop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Floating WhatsApp Pulse */
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            70% { box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .animate-wa-pulse { animation: waPulse 2.4s infinite; }
+
+        /* Luxury Divider */
+        .luxury-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(250, 204, 21, 0.35) 50%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-500/30 selection:text-yellow-200 overflow-x-hidden">
+
+    <!-- Ambient Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="animate-ambient-1 absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-yellow-500/12 blur-[120px]"></div>
+        <div class="animate-ambient-2 absolute top-1/2 -left-40 w-[420px] h-[420px] rounded-full bg-amber-600/12 blur-[120px]"></div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center shadow-lg shadow-yellow-500/20">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-obsidian"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-lg tracking-tight text-white block">i-Teunk <span class="text-yellow-400">Service</span></span>
+                    <span class="text-[11px] text-gray-400 tracking-wider uppercase block">Perbaikan HP</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#tentang" class="hover:text-yellow-400 transition-colors">Tentang Kami</a>
+                <a href="#layanan" class="hover:text-yellow-400 transition-colors">Layanan</a>
+                <a href="#kontak" class="hover:text-yellow-400 transition-colors">Kontak</a>
+                <a href="https://wa.me/6285284666999?text=Halo%20i-Teunk%20Service%2C%20saya%20ingin%20konsultasi%20perbaikan%20HP." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-obsidian font-semibold hover:brightness-110 transition-all shadow-lg shadow-yellow-500/20">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    WhatsApp
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+                    class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:text-yellow-400 transition-colors">
+                <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-white/10 px-4 pb-6 pt-2 space-y-3">
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-yellow-400 font-medium">Tentang Kami</a>
+            <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-yellow-400 font-medium">Layanan</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-gray-200 hover:bg-white/5 hover:text-yellow-400 font-medium">Kontak</a>
+            <a href="https://wa.me/6285284666999?text=Halo%20i-Teunk%20Service%2C%20saya%20ingin%20konsultasi%20perbaikan%20HP." target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 text-obsidian font-semibold">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Hubungi via WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 reveal is-visible">
+                    <!-- Live Countdown Card -->
+                    <div id="live-status-card" class="glass-card animate-countdown-glow rounded-2xl p-4 sm:p-5 mb-7 max-w-md border border-yellow-500/25">
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="flex items-center gap-2.5">
+                                <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse"></span>
+                                <span id="live-status-label" class="text-xs font-semibold uppercase tracking-[0.18em] text-yellow-300">Memuat waktu...</span>
+                            </div>
+                            <span class="text-[11px] font-medium text-gray-400 tracking-wide">WIB • 16:00 - 01:00</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                            <div class="sub-card rounded-xl py-3 px-2 text-center">
+                                <span id="cd-hours" class="font-display font-extrabold text-2xl sm:text-4xl text-white tabular-nums leading-none block">00</span>
+                                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1.5 block">Jam</span>
+                            </div>
+                            <div class="sub-card rounded-xl py-3 px-2 text-center">
+                                <span id="cd-minutes" class="font-display font-extrabold text-2xl sm:text-4xl text-white tabular-nums leading-none block">00</span>
+                                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1.5 block">Menit</span>
+                            </div>
+                            <div class="sub-card rounded-xl py-3 px-2 text-center">
+                                <span id="cd-seconds" class="font-display font-extrabold text-2xl sm:text-4xl text-gradient tabular-nums leading-none block">00</span>
+                                <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gray-400 mt-1.5 block">Detik</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] mb-6">
+                        Konter Perbaikan HP <span class="text-gradient">i-Teunk Service</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-2xl mb-9">
+                        Layanan terbaik untuk semua jenis HP Anda! Solusi profesional, cepat, transparan, dan bergaransi di Pondok Cabe Ilir, Tangerang Selatan.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <a href="https://wa.me/6285284666999?text=Halo%20i-Teunk%20Service%2C%20saya%20ingin%20konsultasi%20perbaikan%20HP." target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 text-obsidian font-bold text-base hover:brightness-110 transition-all shadow-xl shadow-yellow-500/20">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Hubungi via WhatsApp
+                        </a>
+                        <a href="https://maps.app.goo.gl/wMPwe2CpGMfxkeB5A" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white/5 border border-white/15 text-white font-semibold text-base hover:border-yellow-400/50 hover:bg-white/10 transition-all">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-yellow-400"></i>
+                            Lihat di Google Maps
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-white/10">
+                        <div>
+                            <p class="font-display font-bold text-lg sm:text-2xl text-white">Cepat</p>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Pengerjaan Presisi</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-lg sm:text-2xl text-white">Asli</p>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Suku Cadang Terbaik</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-lg sm:text-2xl text-yellow-400">Bergaransi</p>
+                            <p class="text-xs sm:text-sm text-gray-400 mt-1">Aman & Terpercaya</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Feature Card -->
+                <div class="lg:col-span-5 reveal reveal-delay-2 is-visible">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.2em] text-yellow-400 font-semibold">Standar Layanan</p>
+                                <h2 class="font-display font-bold text-xl text-white mt-1">i-Teunk Care</h2>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-yellow-500/15 border border-yellow-500/30 flex items-center justify-center text-yellow-400">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="sub-card p-4 rounded-2xl flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-yellow-500/15 flex items-center justify-center text-yellow-400 shrink-0">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm">Diagnosa Akurat & Cepat</h4>
+                                    <p class="text-xs text-gray-400">Android & iPhone segala tipe</p>
+                                </div>
+                            </div>
+                            <div class="sub-card p-4 rounded-2xl flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-400 shrink-0">
+                                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm">Transparan & Terpercaya</h4>
+                                    <p class="text-xs text-gray-400">Harga terjangkau tanpa biaya tersembunyi</p>
+                                </div>
+                            </div>
+                            <div class="sub-card p-4 rounded-2xl flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-yellow-500/15 flex items-center justify-center text-yellow-400 shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white text-sm">Pondok Cabe Ilir</h4>
+                                    <p class="text-xs text-gray-400">Belakang Lapangan Udara, Tangsel</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="luxury-divider max-w-5xl mx-auto"></div>
+
+        <!-- Tentang Kami Section -->
+        <section id="tentang" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="glass-card reveal rounded-3xl p-8 sm:p-12">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-400 mb-3">Tentang Kami</p>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight mb-5">
+                            Solusi Terpercaya untuk Kebutuhan HP Anda
+                        </h2>
+                        <p class="text-gray-300 leading-relaxed text-base sm:text-lg mb-6">
+                            Kami adalah konter HP terpercaya yang menyediakan berbagai layanan seperti perbaikan hingga penggantian suku cadang berkualitas dan terjangkau. Percayakan kebutuhan HP Anda kepada kami!
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-sm text-yellow-300 font-medium">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Buka setiap hari: Senin – Minggu, 16:00 – 01:00 WIB</span>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Cards (Alur Servis 3 Langkah) -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 mb-2">Alur Perbaikan Mudah</p>
+                        <div class="sub-card p-5 rounded-2xl flex items-start gap-4">
+                            <span class="w-9 h-9 rounded-xl bg-yellow-500/15 text-yellow-400 font-display font-bold text-sm flex items-center justify-center shrink-0">01</span>
+                            <div>
+                                <h3 class="font-semibold text-white">Konsultasi via WhatsApp / Datang</h3>
+                                <p class="text-sm text-gray-400 mt-1">Ceritakan keluhan HP Anda untuk mendapatkan estimasi awal.</p>
+                            </div>
+                        </div>
+                        <div class="sub-card p-5 rounded-2xl flex items-start gap-4">
+                            <span class="w-9 h-9 rounded-xl bg-yellow-500/15 text-yellow-400 font-display font-bold text-sm flex items-center justify-center shrink-0">02</span>
+                            <div>
+                                <h3 class="font-semibold text-white">Diagnosa & Pengerjaan Presisi</h3>
+                                <p class="text-sm text-gray-400 mt-1">Pengecekan menyeluruh dan perbaikan menggunakan suku cadang berkualitas.</p>
+                            </div>
+                        </div>
+                        <div class="sub-card p-5 rounded-2xl flex items-start gap-4">
+                            <span class="w-9 h-9 rounded-xl bg-yellow-500/15 text-yellow-400 font-display font-bold text-sm flex items-center justify-center shrink-0">03</span>
+                            <div>
+                                <h3 class="font-semibold text-white">Uji Coba & Garansi Resmi Konter</h3>
+                                <p class="text-sm text-gray-400 mt-1">Perangkat dicek bersama hingga normal dan dilengkapi garansi pengerjaan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layanan Kami Section -->
+        <section id="layanan" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-400 mb-3">Layanan Kami</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                    Perawatan & Perbaikan <span class="text-gradient">Lengkap</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Service 1 -->
+                <div class="glass-card reveal reveal-delay-1 rounded-3xl p-8 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-500/15 border border-yellow-500/30 flex items-center justify-center text-yellow-400 mb-6">
+                        <i data-lucide="wrench" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Perbaikan HP</h3>
+                    <p class="text-gray-400 leading-relaxed flex-grow">
+                        Spesialis perbaikan layar, baterai, dan masalah hardware.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card reveal reveal-delay-2 rounded-3xl p-8 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-6">
+                        <i data-lucide="layers" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Penggantian Suku Cadang</h3>
+                    <p class="text-gray-400 leading-relaxed flex-grow">
+                        Suku cadang asli untuk performa maksimal.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card reveal reveal-delay-3 rounded-3xl p-8 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Layanan Bergaransi</h3>
+                    <p class="text-gray-400 leading-relaxed flex-grow">
+                        Perbaikan ditempat kami bergaransi dengan hasil kerja terbaik.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="luxury-divider max-w-5xl mx-auto"></div>
+
+        <!-- Kontak Kami Section -->
+        <section id="kontak" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="glass-card reveal rounded-3xl p-8 sm:p-12">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-400 mb-3">Kontak Kami</p>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-8">
+                            Kunjungi atau Hubungi Kami
+                        </h2>
+
+                        <div class="space-y-5">
+                            <div class="sub-card p-5 rounded-2xl flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-yellow-500/15 flex items-center justify-center text-yellow-400 shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Alamat</p>
+                                    <p class="text-white mt-1 leading-relaxed">
+                                        Jl. Talas 1 Rt 02 Rw 10 No. 135, Pondok Cabe Ilir (Belakang Lapangan Udara), Tangerang Selatan
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="sub-card p-5 rounded-2xl flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-400 shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Jam Buka</p>
+                                    <p class="text-white mt-1 font-medium">Senin - Minggu, 16:00 - 01:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col gap-4">
+                        <a href="https://wa.me/6285284666999?text=Halo%20i-Teunk%20Service%2C%20saya%20ingin%20tanya%20perbaikan%20HP." target="_blank" rel="noopener noreferrer"
+                           class="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 text-obsidian font-bold text-base hover:brightness-110 transition-all shadow-xl shadow-yellow-500/20">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Hubungi via WhatsApp
+                        </a>
+                        <a href="https://maps.app.goo.gl/wMPwe2CpGMfxkeB5A" target="_blank" rel="noopener noreferrer"
+                           class="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-white/5 border border-white/15 text-white font-semibold text-base hover:border-yellow-400/50 hover:bg-white/10 transition-all">
+                            <i data-lucide="navigation" class="w-5 h-5 text-yellow-400"></i>
+                            Lihat di Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-sm text-gray-400">
+            © 2027 Konter Perbaikan HP <span class="text-white font-semibold">i-Teunk Service</span>.
+        </p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285284666999?text=Halo%20i-Teunk%20Service%2C%20saya%20ingin%20konsultasi%20perbaikan%20HP." target="_blank" rel="noopener noreferrer"
+       aria-label="Chat via WhatsApp"
+       class="animate-wa-pulse fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center shadow-2xl shadow-emerald-500/30 hover:scale-110 transition-transform">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu(forceClose = false) {
+            const isHidden = forceClose ? true : mobileMenu.classList.toggle('hidden');
+            if (forceClose) mobileMenu.classList.add('hidden');
+            menuIconOpen.classList.toggle('hidden', !isHidden);
+            menuIconClose.classList.toggle('hidden', isHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+
+        // Live Countdown Operating Hours (16:00 - 01:00 WIB)
+        function updateLiveStatus() {
+            const statusLabel = document.getElementById('live-status-label');
+            const statusDot = document.getElementById('live-status-dot');
+            const statusCard = document.getElementById('live-status-card');
+            const cdHours = document.getElementById('cd-hours');
+            const cdMinutes = document.getElementById('cd-minutes');
+            const cdSeconds = document.getElementById('cd-seconds');
+
+            const now = new Date();
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).formatToParts(now);
+
+            const getPart = (type) => Number(parts.find(p => p.type === type).value);
+            const h = getPart('hour') % 24;
+            const m = getPart('minute');
+            const s = getPart('second');
+
+            const currentSeconds = h * 3600 + m * 60 + s;
+            const openSeconds = 16 * 3600;
+            const closeSeconds = 1 * 3600;
+
+            const isOpen = (h >= 16 || h < 1);
+            let remaining = 0;
+
+            if (isOpen) {
+                remaining = (h >= 16)
+                    ? (24 * 3600 - currentSeconds) + closeSeconds
+                    : closeSeconds - currentSeconds;
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                statusLabel.className = 'text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300';
+                statusLabel.textContent = 'Sedang Buka • Tutup Dalam';
+                statusCard.className = 'glass-card animate-countdown-glow rounded-2xl p-4 sm:p-5 mb-7 max-w-md border border-emerald-500/30';
+            } else {
+                remaining = openSeconds - currentSeconds;
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-yellow-400 animate-pulse';
+                statusLabel.className = 'text-xs font-semibold uppercase tracking-[0.18em] text-yellow-300';
+                statusLabel.textContent = 'Tutup • Buka Dalam';
+                statusCard.className = 'glass-card animate-countdown-glow rounded-2xl p-4 sm:p-5 mb-7 max-w-md border border-yellow-500/30';
+            }
+
+            cdHours.textContent = String(Math.floor(remaining / 3600)).padStart(2, '0');
+            cdMinutes.textContent = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+            cdSeconds.textContent = String(remaining % 60).padStart(2, '0');
+
+            // Trigger smooth tick animation on seconds
+            cdSeconds.classList.remove('tick-animate');
+            void cdSeconds.offsetWidth;
+            cdSeconds.classList.add('tick-animate');
+        }
+
+        updateLiveStatus();
+        setInterval(updateLiveStatus, 1000);
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
